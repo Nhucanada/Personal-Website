@@ -123,11 +123,30 @@ describe('AppRoutes', () => {
 
     const { unmount: unmountDoc } = renderAtRoute('/photo/work/documentary');
     expect(screen.getByText('Documentary')).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: /Vending Machines in Japan/i }),
+    ).toHaveAttribute('href', '/photo/work/documentary/vending-machines-in-japan');
+    expect(
+      screen.getByRole('img', { name: /Vending Machines in Japan cover/i }),
+    ).toHaveAttribute(
+      'src',
+      '/photos/optimized/Work/Documentary/vending-machines-in-japan/FUJI8419.jpg',
+    );
     expect(screen.getByRole('img', { name: 'DSCN2204' })).toHaveAttribute(
       'src',
       '/photos/optimized/Work/Documentary/DSCN2204.jpg',
     );
     unmountDoc();
+
+    const { unmount: unmountDocProject } = renderAtRoute(
+      '/photo/work/documentary/vending-machines-in-japan',
+    );
+    expect(screen.getByText('Vending Machines in Japan')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'FUJI8419' })).toHaveAttribute(
+      'src',
+      '/photos/optimized/Work/Documentary/vending-machines-in-japan/FUJI8419.jpg',
+    );
+    unmountDocProject();
 
     renderAtRoute('/photo/work/landscape');
     expect(screen.getByText('Landscape')).toBeInTheDocument();

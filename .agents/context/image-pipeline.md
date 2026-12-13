@@ -11,7 +11,7 @@ and `public/photos/optimized/viewer/Work/`), with zero duplicate JPEGs on disk:
 - `Work/People/Studio/` — studio portraits (`/photo/work/people/studio`)
 - `Work/People/Location/` — location portraits (`/photo/work/people/location`)
 - `Work/Motorsport/` — motorsport frames (`/photo/work/motorsport`)
-- `Work/Documentary/` — documentary & street frames (`/photo/work/documentary`)
+- `Work/Documentary/` — documentary & street frames (`/photo/work/documentary`) and documentary project folders (`/photo/work/documentary/:projectSlug`)
 - `Work/Landscape/` — landscape frames (`/photo/work/landscape`)
 - `Work/Commissioned/<slug>/` — commissioned/editorial project folders (`/photo/work/commissioned/:projectSlug`, with `cover.jpg` or first image as card cover)
 - Root `public/photos/` utility assets: `selector-background.jpg`, `about-profile.jpg`, `default-placeholder.jpg`, `gold-0011.jpg`.
@@ -47,8 +47,8 @@ and `public/photos/optimized/viewer/Work/`), with zero duplicate JPEGs on disk:
 Grid-tier JPEG (max width 900px, via `getOptimizedPhotoSrc`):
 
 - Photography gallery pages via `PhotoGrid` (`PhotographyPortfolioPage`, `PhotographyWorkCategoryPage`,
-  `PhotographyPeoplePage`, `PhotographyPeopleSubcategoryPage`, `PhotographyCommissionedDetailPage`),
-  plus `PhotographyCommissionedPage` project covers and `PhotographyAboutPage`.
+  `PhotographyPeoplePage`, `PhotographyPeopleSubcategoryPage`, `PhotographyCommissionedPage`,
+  `PhotographyProjectDetailPage`), plus `PhotographyAboutPage`.
 
 Viewer-tier JPEG (max height 1500px, via `getViewerPhotoSrc`):
 

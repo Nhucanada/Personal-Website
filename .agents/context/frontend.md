@@ -51,8 +51,9 @@ Photography nested routes (under `/photo`):
 - `work/people` → `PhotographyPeoplePage` (curated frames + links to `Studio` and `Location`)
 - `work/people/:subcategory` → `PhotographyPeopleSubcategoryPage` (`studio`, `location`)
 - `work/commissioned` → `PhotographyCommissionedPage` (flat grid of project cards)
-- `work/commissioned/:projectSlug` → `PhotographyCommissionedDetailPage`
-- `work/:category` → `PhotographyWorkCategoryPage` (`motorsport`, `documentary`, `landscape`)
+- `work/commissioned/:projectSlug` → `PhotographyProjectDetailPage` (`getCommissionedBySlug`)
+- `work/documentary/:projectSlug` → `PhotographyProjectDetailPage` (`getDocumentaryProjectBySlug`)
+- `work/:category` → `PhotographyWorkCategoryPage` (`motorsport`, `documentary` with project cards + frames, `landscape`)
 - Legacy redirects:
   - `work/portraits` → `/photo/work/people`
   - `work/portraits/:subcategory` → `/photo/work/people/:subcategory`
@@ -76,7 +77,7 @@ Photography nested routes (under `/photo`):
 - `src/pages/UnderConstructionPage.tsx` — mirrors selector layout with viewer-tier `selector-background.jpg` via `getViewerPhotoSrc`.
 - `src/pages/photography/*` — `PhotographyHomePage`, `PhotographyPortfolioPage`,
   `PhotographyWorkCategoryPage`, `PhotographyPeoplePage`, `PhotographyPeopleSubcategoryPage`,
-  `PhotographyCommissionedPage`, `PhotographyCommissionedDetailPage`, `PhotographyImageViewPage`,
+  `PhotographyCommissionedPage`, `PhotographyProjectDetailPage`, `PhotographyImageViewPage`,
   `PhotographyAboutPage`, `PhotographyContactPage`.
 - `src/pages/software/*` — `SoftwareHomePage` (lazy-loaded interactive Three.js room + scrollable
   hero), `SoftwareAboutPage`, `SoftwareProjectsPage`, `SoftwareExperiencePage`, `SoftwareContactPage`.
