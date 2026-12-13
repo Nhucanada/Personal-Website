@@ -4,6 +4,7 @@ import {
   Routes,
   Route,
   Navigate,
+  useLocation,
   useParams,
 } from 'react-router-dom';
 import SiteSelectorPage from './pages/SiteSelectorPage';
@@ -13,14 +14,10 @@ import PhotographyHomePage from './pages/photography/PhotographyHomePage';
 import PhotographyPortfolioPage from './pages/photography/PhotographyPortfolioPage';
 import PhotographyWorkCategoryPage from './pages/photography/PhotographyWorkCategoryPage';
 import PhotographyContactPage from './pages/photography/PhotographyContactPage';
-import PhotographyCollectionsPage from './pages/photography/PhotographyCollectionsPage';
-import PhotographyCollectionDetailPage from './pages/photography/PhotographyCollectionDetailPage';
 import PhotographyCommissionedPage from './pages/photography/PhotographyCommissionedPage';
 import PhotographyCommissionedDetailPage from './pages/photography/PhotographyCommissionedDetailPage';
 import PhotographyPeoplePage from './pages/photography/PhotographyPeoplePage';
 import PhotographyPeopleSubcategoryPage from './pages/photography/PhotographyPeopleSubcategoryPage';
-import PhotographySeriesPage from './pages/photography/PhotographySeriesPage';
-import PhotographySeriesSubcategoryPage from './pages/photography/PhotographySeriesSubcategoryPage';
 import PhotographyImageViewPage from './pages/photography/PhotographyImageViewPage';
 import SoftwareHomePage from './pages/software/SoftwareHomePage';
 import SoftwareAboutPage from './pages/software/SoftwareAboutPage';
@@ -31,19 +28,15 @@ import SoftwareNav from './components/SoftwareNav';
 import PhotographyNav from './components/PhotographyNav';
 import { getFeatureFlags } from './utils/featureFlags';
 
-function ProjectSlugRedirect() {
-  const { projectSlug } = useParams();
-  return <Navigate to={`/photo/work/collections/${projectSlug ?? ''}`} replace />;
-}
-
-function CampaignSlugRedirect() {
-  const { campaignSlug } = useParams();
-  return <Navigate to={`/photo/work/collections/${campaignSlug ?? ''}`} replace />;
-}
-
 function PortraitSubcategoryRedirect() {
   const { subcategory } = useParams();
   return <Navigate to={`/photo/work/people/${subcategory ?? ''}`} replace />;
+}
+
+function PhotographyPrefixRedirect() {
+  const location = useLocation();
+  const suffix = location.pathname.replace(/^\/photography(?=\/|$)/, '');
+  return <Navigate to={`/photo${suffix}${location.search}`} replace />;
 }
 
 export function AppRoutes() {
@@ -71,25 +64,29 @@ export function AppRoutes() {
       <Routes>
         <Route index element={<PhotographyHomePage />} />
         <Route path="work" element={<PhotographyPortfolioPage />} />
-        <Route path="work/collections" element={<PhotographyCollectionsPage />} />
-        <Route path="work/collections/:collectionSlug" element={<PhotographyCollectionDetailPage />} />
-        <Route path="work/campaigns" element={<Navigate to="/photo/work/collections" replace />} />
-        <Route path="work/campaigns/:campaignSlug" element={<CampaignSlugRedirect />} />
-        <Route path="work/projects" element={<Navigate to="/photo/work/collections" replace />} />
-        <Route path="work/projects/:projectSlug" element={<ProjectSlugRedirect />} />
-        <Route path="work/commissioned" element={<PhotographyCommissionedPage />} />
-        <Route path="work/commissioned/:collectionSlug" element={<PhotographyCommissionedDetailPage />} />
         <Route path="work/people" element={<PhotographyPeoplePage />} />
         <Route path="work/people/:subcategory" element={<PhotographyPeopleSubcategoryPage />} />
+        <Route path="work/commissioned" element={<PhotographyCommissionedPage />} />
+        <Route path="work/commissioned/:projectSlug" element={<PhotographyCommissionedDetailPage />} />
+        <Route path="work/:category" element={<PhotographyWorkCategoryPage />} />
+
+        {/* Legacy photography redirects */}
         <Route path="work/portraits" element={<Navigate to="/photo/work/people" replace />} />
         <Route path="work/portraits/:subcategory" element={<PortraitSubcategoryRedirect />} />
-        <Route path="work/series" element={<PhotographySeriesPage />} />
-        <Route path="work/series/:subcategory" element={<PhotographySeriesSubcategoryPage />} />
-        <Route path="work/:category" element={<PhotographyWorkCategoryPage />} />
+        <Route path="work/series/street" element={<Navigate to="/photo/work/documentary" replace />} />
+        <Route path="work/series/motorsport" element={<Navigate to="/photo/work/motorsport" replace />} />
+        <Route path="work/series/landscape" element={<Navigate to="/photo/work/landscape" replace />} />
+        <Route path="work/series/*" element={<Navigate to="/photo/work" replace />} />
+        <Route path="work/collections/*" element={<Navigate to="/photo/work" replace />} />
+        <Route path="work/projects/*" element={<Navigate to="/photo/work" replace />} />
+        <Route path="work/campaigns/*" element={<Navigate to="/photo/work" replace />} />
+        <Route path="work/polaroids" element={<Navigate to="/photo/work" replace />} />
         <Route path="portfolio" element={<Navigate to="/photo" replace />} />
+
         <Route path="image" element={<PhotographyImageViewPage />} />
         <Route path="about" element={<PhotographyAboutPage />} />
         <Route path="contact" element={<PhotographyContactPage />} />
+        <Route path="*" element={<Navigate to="/photo" replace />} />
       </Routes>
     </>
   );
@@ -115,12 +112,16 @@ export function AppRoutes() {
   }
 
   let photoElement: React.ReactElement;
+  let photographyPrefixElement: React.ReactElement;
   if (siteUnderConstruction) {
     photoElement = <Navigate to="/" replace />;
+    photographyPrefixElement = <Navigate to="/" replace />;
   } else if (!photoEnabled) {
     photoElement = <Navigate to="/dev" replace />;
+    photographyPrefixElement = <Navigate to="/dev" replace />;
   } else {
     photoElement = photographyLayout;
+    photographyPrefixElement = <PhotographyPrefixRedirect />;
   }
 
   return (
@@ -128,6 +129,7 @@ export function AppRoutes() {
       <Route path="/" element={rootElement} />
       <Route path="/dev/*" element={devElement} />
       <Route path="/photo/*" element={photoElement} />
+      <Route path="/photography/*" element={photographyPrefixElement} />
 
       {/* Backward-compatible redirects for old software URLs */}
       <Route path="/about" element={<Navigate to="/dev/about" replace />} />

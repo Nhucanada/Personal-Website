@@ -1,11 +1,14 @@
+const toOptimizedRelativePath = (src: string): string => {
+  const relativePath = src.replace('/photos/', '');
+  return relativePath.replace(/\.[^.]+$/, '');
+};
+
 export const getOptimizedPhotoSrc = (src: string): string => {
   if (!src.startsWith('/photos/')) {
     return src;
   }
 
-  const relativePath = src.replace('/photos/', '');
-  const withoutExtension = relativePath.replace(/\.[^.]+$/, '');
-  return `/photos/optimized/${withoutExtension}.jpg`;
+  return `/photos/optimized/${toOptimizedRelativePath(src)}.jpg`;
 };
 
 export const getViewerPhotoSrc = (src: string): string => {
@@ -13,7 +16,5 @@ export const getViewerPhotoSrc = (src: string): string => {
     return src;
   }
 
-  const relativePath = src.replace('/photos/', '');
-  const withoutExtension = relativePath.replace(/\.[^.]+$/, '');
-  return `/photos/optimized/viewer/${withoutExtension}.jpg`;
+  return `/photos/optimized/viewer/${toOptimizedRelativePath(src)}.jpg`;
 };

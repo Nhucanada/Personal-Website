@@ -1,22 +1,11 @@
 import React from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { ArrowBackIcon } from '../../components/Icons';
+import PhotoGrid from '../../components/PhotoGrid';
 import { peoplePhotos, peopleSubcategories } from '../../data/photography';
-import { getOptimizedPhotoSrc } from '../../utils/photoOptimization';
 import '../../styles/photography.css';
 
 const PhotographyPeoplePage: React.FC = () => {
-  const location = useLocation();
-
-  const buildImageViewPath = (src: string, title: string): string => {
-    const query = new URLSearchParams({
-      src,
-      title,
-      returnTo: location.pathname,
-    });
-    return `/photo/image?${query.toString()}`;
-  };
-
   return (
     <div className="photo-site">
       <section className="photo-body">
@@ -33,22 +22,7 @@ const PhotographyPeoplePage: React.FC = () => {
             </Link>
           ))}
         </div>
-        <div className="photo-grid-three">
-          {peoplePhotos.map((photo) => (
-            <Link
-              className="photo-grid-item-link"
-              key={photo.src}
-              to={buildImageViewPath(photo.src, photo.title)}
-            >
-              <img
-                className="photo-thumb-grid-only"
-                src={getOptimizedPhotoSrc(photo.src)}
-                alt={photo.title}
-                loading="lazy"
-              />
-            </Link>
-          ))}
-        </div>
+        <PhotoGrid photos={peoplePhotos} />
       </section>
     </div>
   );

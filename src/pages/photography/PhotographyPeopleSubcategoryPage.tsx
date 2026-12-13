@@ -1,23 +1,12 @@
 import React from 'react';
-import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
+import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowBackIcon } from '../../components/Icons';
+import PhotoGrid from '../../components/PhotoGrid';
 import { getPeopleSubcategoryBySlug } from '../../data/photography';
-import { getOptimizedPhotoSrc } from '../../utils/photoOptimization';
 import '../../styles/photography.css';
 
 const PhotographyPeopleSubcategoryPage: React.FC = () => {
   const { subcategory } = useParams();
-  const location = useLocation();
-
-  const buildImageViewPath = (src: string, title: string): string => {
-    const query = new URLSearchParams({
-      src,
-      title,
-      returnTo: location.pathname,
-    });
-    return `/photo/image?${query.toString()}`;
-  };
-
   const normalizedSlug = (subcategory || '').toLowerCase();
   const matched = getPeopleSubcategoryBySlug(normalizedSlug);
 
@@ -37,22 +26,7 @@ const PhotographyPeopleSubcategoryPage: React.FC = () => {
         <div className="photo-work-categories">
           <span>{matched.label}</span>
         </div>
-        <div className="photo-grid-three">
-          {matched.photos.map((photo) => (
-            <Link
-              className="photo-grid-item-link"
-              key={photo.src}
-              to={buildImageViewPath(photo.src, photo.title)}
-            >
-              <img
-                className="photo-thumb-grid-only"
-                src={getOptimizedPhotoSrc(photo.src)}
-                alt={photo.title}
-                loading="lazy"
-              />
-            </Link>
-          ))}
-        </div>
+        <PhotoGrid photos={matched.photos} />
       </section>
     </div>
   );

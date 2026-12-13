@@ -10,15 +10,13 @@ needs to change. Context: `.agents/context/image-pipeline.md` and `.agents/conte
 
 ## Steps
 
-1. **Place the source files** under `public/photos/<Folder>/`. Folders map to collections:
-   - `Portfolio/` → `portfolioPhotos` (the `/photo/work` grid).
-   - `Polaroids/` → `workCategories` entries.
-   - `Portraits/` (root) → `peoplePhotos` (hub grid on `/photo/work/people`).
-   - `Portraits/Location/`, `Portraits/Studio/` → `peopleSubcategories` entries.
-   - `Series/` (root) → `seriesPhotos` (hub grid on `/photo/work/series`).
-   - `Series/Street/`, `Series/Motorsport/`, `Series/Landscape/` → `seriesSubcategories` entries.
-   - `Projects/<Collection Name>/` → a `photoCollections` entry (`cover.jpg` is the cover).
-   - `Commissioned/<Collection Name>/` → a `photoCommissioned` entry (first alphabetical file is cover if no `cover.jpg`).
+1. **Place the source files** under `public/photos/Work/<Folder>/` (or `public/photos/` for root assets). Folders map to galleries:
+   - `Work/People/Studio/`, `Work/People/Location/` → `peopleSubcategories` entries (and curated references in `peoplePhotos` for `/photo/work/people`).
+   - `Work/Motorsport/` → `workCategories` `motorsport` entry (`/photo/work/motorsport`).
+   - `Work/Documentary/` → `workCategories` `documentary` entry (`/photo/work/documentary`).
+   - `Work/Landscape/` → `workCategories` `landscape` entry (`/photo/work/landscape`).
+   - `Work/Commissioned/<Project Slug>/` → a `photoCommissioned` entry (`cover.jpg` or first image is cover, optional `tag?: 'Fashion' | 'Events' | 'Headshots'` and `client?: string`).
+   - Curated portfolio highlights (`portfolioPhotos` on `/photo/work`) and root `peoplePhotos` reference canonical paths inside the subfolders above (avoid duplicating JPEGs on disk).
    HEIC/HEIF files are automatically converted to JPG by the optimizer (via `sips`), replacing
    the original in-place before JPEG optimization.
 
@@ -31,15 +29,12 @@ needs to change. Context: `.agents/context/image-pipeline.md` and `.agents/conte
 
 3. **Sync the data file** `src/data/photography.ts`:
    - Add/remove `PhotoAsset` entries (`{ title, src }`) with `src` = the original
-     `/photos/<Folder>/<file>` path (NOT the optimized path — the UI maps to optimized at
+     `/photos/Work/<Folder>/<file>` path (NOT the optimized path — the UI maps to optimized at
      runtime via `getOptimizedPhotoSrc` / `getViewerPhotoSrc`).
-   - For a new category, add a `WorkCategory` (`slug`, `label`, `photos`).
    - For a new people subcategory, add a `WorkCategory` to `peopleSubcategories`.
-   - For root-level people photos on the hub page, add `PhotoAsset` entries to `peoplePhotos`.
-   - For a new series subcategory, add a `WorkCategory` to `seriesSubcategories`.
-   - For root-level series on the hub page, add `PhotoAsset` entries to `seriesPhotos`.
-   - For a new collection, add a `PhotoProject` to `photoCollections` (`slug`, `label`, `coverSrc`, `photos`).
-   - For a new commissioned collection, add a `PhotoProject` to `photoCommissioned` (same interface).
+   - For curated root-level people frames on `/photo/work/people`, reference canonical paths in `peoplePhotos`.
+   - For curated portfolio highlights on `/photo/work`, reference canonical paths in `portfolioPhotos`.
+   - For a new commissioned project (headshots, fashion editorial/campaign, or event coverage), add a `PhotoProject` to `photoCommissioned` (`slug`, `label`, `coverSrc`, optional `tag`/`client`, `photos`).
 
 4. **Verify:**
    ```bash
@@ -48,7 +43,7 @@ needs to change. Context: `.agents/context/image-pipeline.md` and `.agents/conte
    npm test
    npm run build
    ```
-   Spot-check routes: `/photo`, `/photo/work/<category>`, `/photo/work/collections/<slug>`, `/photo/work/commissioned/<slug>`, `/photo/work/people/<subcategory>`, `/photo/work/series/<subcategory>`.
+   Spot-check routes: `/photo`, `/photo/work`, `/photo/work/people`, `/photo/work/people/<subcategory>`, `/photo/work/motorsport`, `/photo/work/documentary`, `/photo/work/landscape`, `/photo/work/commissioned`, `/photo/work/commissioned/<projectSlug>`.
 
 ## Notes
 
