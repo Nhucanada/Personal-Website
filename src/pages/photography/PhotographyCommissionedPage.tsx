@@ -16,19 +16,23 @@ const PhotographyCommissionedPage: React.FC = () => {
           </Link>
         </div>
         <div className="photo-grid-three">
-          {photoCommissioned.map((collection) => (
-            <article className="photo-project-card" key={collection.slug}>
-              <Link className="photo-project-link" to={`/photo/work/commissioned/${collection.slug}`}>
-                <img
-                  className="photo-project-cover"
-                  src={getOptimizedPhotoSrc(collection.coverSrc)}
-                  alt={`${collection.label} cover`}
-                  loading="lazy"
-                />
-                <div className="photo-project-label">{collection.label}</div>
-              </Link>
-            </article>
-          ))}
+          {photoCommissioned.map((project) => {
+            const meta = [project.tag, project.client].filter(Boolean).join(' · ');
+            return (
+              <article className="photo-project-card" key={project.slug}>
+                <Link className="photo-project-link" to={`/photo/work/commissioned/${project.slug}`}>
+                  <img
+                    className="photo-project-cover"
+                    src={getOptimizedPhotoSrc(project.coverSrc)}
+                    alt={`${project.label} cover`}
+                    loading="lazy"
+                  />
+                  <div className="photo-project-label">{project.label}</div>
+                  {meta && <div className="photo-project-meta">{meta}</div>}
+                </Link>
+              </article>
+            );
+          })}
         </div>
       </section>
     </div>

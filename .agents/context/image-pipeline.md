@@ -3,6 +3,20 @@
 Two parts: a build-time optimizer that generates JPEG derivatives, and a runtime helper that
 maps original paths to optimized ones.
 
+## Folder taxonomy (`public/photos/`)
+
+All gallery photography lives under `public/photos/Work/` (mirrored under `public/photos/optimized/Work/`
+and `public/photos/optimized/viewer/Work/`), with zero duplicate JPEGs on disk:
+
+- `Work/People/Studio/` — studio portraits (`/photo/work/people/studio`)
+- `Work/People/Location/` — location portraits (`/photo/work/people/location`)
+- `Work/Motorsport/` — motorsport frames (`/photo/work/motorsport`)
+- `Work/Documentary/` — documentary & street frames (`/photo/work/documentary`)
+- `Work/Landscape/` — landscape frames (`/photo/work/landscape`)
+- `Work/Commissioned/<slug>/` — commissioned/editorial project folders (`/photo/work/commissioned/:projectSlug`, with `cover.jpg` or first image as card cover)
+- Root `public/photos/` utility assets: `selector-background.jpg`, `about-profile.jpg`, `default-placeholder.jpg`, `gold-0011.jpg`.
+- Curated reference lists (`portfolioPhotos` on `/photo/work` and `peoplePhotos` on `/photo/work/people`) point to canonical image paths inside these subfolders rather than duplicating files.
+
 ## Build-time optimizer
 
 - Script: `scripts/optimize-photos.cjs` (uses `sharp` + macOS `sips`).
@@ -32,10 +46,9 @@ maps original paths to optimized ones.
 
 Grid-tier JPEG (max width 900px, via `getOptimizedPhotoSrc`):
 
-- Photography gallery pages: `PhotographyPortfolioPage`, `PhotographyWorkCategoryPage`,
-  `PhotographyCollectionsPage`, `PhotographyCollectionDetailPage`, `PhotographyCommissionedPage`,
-  `PhotographyCommissionedDetailPage`, `PhotographyPeoplePage`, `PhotographyPeopleSubcategoryPage`,
-  `PhotographySeriesPage`, `PhotographySeriesSubcategoryPage`, `PhotographyAboutPage`.
+- Photography gallery pages via `PhotoGrid` (`PhotographyPortfolioPage`, `PhotographyWorkCategoryPage`,
+  `PhotographyPeoplePage`, `PhotographyPeopleSubcategoryPage`, `PhotographyCommissionedDetailPage`),
+  plus `PhotographyCommissionedPage` project covers and `PhotographyAboutPage`.
 
 Viewer-tier JPEG (max height 1500px, via `getViewerPhotoSrc`):
 
@@ -53,7 +66,7 @@ Viewer-tier JPEG (max height 1500px, via `getViewerPhotoSrc`):
 
 ## When photos change
 
-1. Add/replace/remove files under `public/photos/<Folder>/`.
+1. Add/replace/remove files under `public/photos/Work/...` (or root `public/photos/`).
 2. Rerun `npm run photos:optimize`.
 3. Update `src/data/photography.ts` if filenames/collections changed.
 

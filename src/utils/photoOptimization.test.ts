@@ -4,17 +4,20 @@ import { getOptimizedPhotoSrc, getViewerPhotoSrc } from './photoOptimization';
 describe('photoOptimization', () => {
   describe('getOptimizedPhotoSrc', () => {
     it('maps standard /photos/ paths to grid-tier optimized JPEGs', () => {
-      expect(getOptimizedPhotoSrc('/photos/Portfolio/AA023.jpg')).toBe(
-        '/photos/optimized/Portfolio/AA023.jpg',
+      expect(getOptimizedPhotoSrc('/photos/Work/Documentary/AA023.jpg')).toBe(
+        '/photos/optimized/Work/Documentary/AA023.jpg',
       );
     });
 
-    it('handles nested paths with spaces and uppercase extensions', () => {
-      expect(getOptimizedPhotoSrc('/photos/Projects/Random ahhh shoot/cover.PNG')).toBe(
-        '/photos/optimized/Projects/Random ahhh shoot/cover.jpg',
+    it('handles nested Work/ paths with spaces and uppercase extensions', () => {
+      expect(getOptimizedPhotoSrc('/photos/Work/People/Studio/chels 2.jpg')).toBe(
+        '/photos/optimized/Work/People/Studio/chels 2.jpg',
       );
-      expect(getOptimizedPhotoSrc('/photos/Series/Street/DSCN2204.JPG')).toBe(
-        '/photos/optimized/Series/Street/DSCN2204.jpg',
+      expect(getOptimizedPhotoSrc('/photos/Work/Documentary/DSCN2204.JPG')).toBe(
+        '/photos/optimized/Work/Documentary/DSCN2204.jpg',
+      );
+      expect(getOptimizedPhotoSrc('/photos/Work/Commissioned/SAMPLE_TEST/cover.PNG')).toBe(
+        '/photos/optimized/Work/Commissioned/SAMPLE_TEST/cover.jpg',
       );
     });
 
@@ -33,8 +36,8 @@ describe('photoOptimization', () => {
       expect(getViewerPhotoSrc('/photos/selector-background.jpg')).toBe(
         '/photos/optimized/viewer/selector-background.jpg',
       );
-      expect(getViewerPhotoSrc('/photos/Portraits/Studio/R1-02135-0003-Edit-2-2.jpg')).toBe(
-        '/photos/optimized/viewer/Portraits/Studio/R1-02135-0003-Edit-2-2.jpg',
+      expect(getViewerPhotoSrc('/photos/Work/People/Studio/R1-02135-0003-Edit-2-2.jpg')).toBe(
+        '/photos/optimized/viewer/Work/People/Studio/R1-02135-0003-Edit-2-2.jpg',
       );
     });
 

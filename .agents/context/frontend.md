@@ -9,7 +9,7 @@ Entry: `index.html` → `src/index.tsx` → `src/App.tsx`. Global reset styles l
   (`#f6f4ef`), dark text (`#1f1f1f`), and serif font stack
   `"Minion Pro", Garamond, "Adobe Garamond Pro", "Times New Roman", serif`.
 - Photography styles: `src/styles/photography.css` (`photo-site`, `photo-nav`, `photo-body`,
-  `selector-image-wrap`, `selector-image`).
+  `selector-image-wrap`, `selector-image`, `photo-grid-three`, `photo-project-card`, `photo-project-meta`).
 - Selector styles: `src/styles/selector.css` (classes prefixed `sel-`).
 - Software styles: `src/styles/software.css` (classes prefixed `sw-`, dark theme variables
   `--sw-bg: #0d0f14`, `--sw-accent: #64d4e8`, `--sw-surface: #161b24`, Inter + JetBrains Mono).
@@ -27,6 +27,7 @@ Top-level routes in `src/App.tsx` (driven by production feature flags in `src/ut
   - Otherwise `SiteSelectorPage`.
 - `/dev/*` → software layout (`SoftwareNav` + nested routes below), or redirects to `/photo` (or `/` if full site is under construction) when SWE is disabled in `PROD`.
 - `/photo/*` → photography layout (`PhotographyNav` + nested routes below), or redirects to `/dev` (or `/` if full site is under construction) when Photography is disabled in `PROD`.
+- `/photography/*` → redirects to the corresponding `/photo/*` route (or follows the same construction/section redirects when disabled in `PROD`).
 - Legacy redirects: `/about`, `/projects`, `/experience`, `/education`, `/ai`, `/contact`
   → `/dev/...` equivalents (which chain-redirect to `/photo` when SWE is disabled in `PROD`).
 - `*` → redirect to `/`.
@@ -46,26 +47,24 @@ Software nested routes (under `/dev`):
 Photography nested routes (under `/photo`):
 
 - index → `PhotographyHomePage`
-- `work` → `PhotographyPortfolioPage`
-- `work/collections` → `PhotographyCollectionsPage`
-- `work/collections/:collectionSlug` → `PhotographyCollectionDetailPage`
-- `work/campaigns` → redirect to `/photo/work/collections`
-- `work/campaigns/:campaignSlug` → redirect to `/photo/work/collections/:campaignSlug`
-- `work/projects` → redirect to `/photo/work/collections`
-- `work/projects/:projectSlug` → redirect to `/photo/work/collections/:projectSlug`
-- `work/commissioned` → `PhotographyCommissionedPage`
-- `work/commissioned/:collectionSlug` → `PhotographyCommissionedDetailPage`
-- `work/people` → `PhotographyPeoplePage`
-- `work/people/:subcategory` → `PhotographyPeopleSubcategoryPage`
-- `work/portraits` → redirect to `/photo/work/people`
-- `work/portraits/:subcategory` → redirect to `/photo/work/people/:subcategory`
-- `work/series` → `PhotographySeriesPage`
-- `work/series/:subcategory` → `PhotographySeriesSubcategoryPage`
-- `work/:category` → `PhotographyWorkCategoryPage`
-- `portfolio` → redirect to `/photo`
+- `work` → `PhotographyPortfolioPage` (curated highlights + links to `People`, `Motorsport`, `Documentary`, `Landscape`, `Commissioned`)
+- `work/people` → `PhotographyPeoplePage` (curated frames + links to `Studio` and `Location`)
+- `work/people/:subcategory` → `PhotographyPeopleSubcategoryPage` (`studio`, `location`)
+- `work/commissioned` → `PhotographyCommissionedPage` (flat grid of project cards)
+- `work/commissioned/:projectSlug` → `PhotographyCommissionedDetailPage`
+- `work/:category` → `PhotographyWorkCategoryPage` (`motorsport`, `documentary`, `landscape`)
+- Legacy redirects:
+  - `work/portraits` → `/photo/work/people`
+  - `work/portraits/:subcategory` → `/photo/work/people/:subcategory`
+  - `work/series/street` → `/photo/work/documentary`
+  - `work/series/motorsport` → `/photo/work/motorsport`
+  - `work/series/landscape` → `/photo/work/landscape`
+  - `work/series/*`, `work/collections/*`, `work/projects/*`, `work/campaigns/*`, `work/polaroids` → `/photo/work`
+  - `portfolio` → `/photo`
 - `image` → `PhotographyImageViewPage`
 - `about` → `PhotographyAboutPage`
 - `contact` → `PhotographyContactPage`
+- `*` → redirect to `/photo`
 
 ## Page & component inventory
 
@@ -76,13 +75,12 @@ Photography nested routes (under `/photo`):
   `getViewerPhotoSrc` and lazy-loads `SoftwareThreeScene`.
 - `src/pages/UnderConstructionPage.tsx` — mirrors selector layout with viewer-tier `selector-background.jpg` via `getViewerPhotoSrc`.
 - `src/pages/photography/*` — `PhotographyHomePage`, `PhotographyPortfolioPage`,
-  `PhotographyWorkCategoryPage`, `PhotographyCollectionsPage`, `PhotographyCollectionDetailPage`,
-  `PhotographyCommissionedPage`, `PhotographyCommissionedDetailPage`, `PhotographyPeoplePage`,
-  `PhotographyPeopleSubcategoryPage`, `PhotographySeriesPage`, `PhotographySeriesSubcategoryPage`,
-  `PhotographyImageViewPage`, `PhotographyAboutPage`, `PhotographyContactPage`.
+  `PhotographyWorkCategoryPage`, `PhotographyPeoplePage`, `PhotographyPeopleSubcategoryPage`,
+  `PhotographyCommissionedPage`, `PhotographyCommissionedDetailPage`, `PhotographyImageViewPage`,
+  `PhotographyAboutPage`, `PhotographyContactPage`.
 - `src/pages/software/*` — `SoftwareHomePage` (lazy-loaded interactive Three.js room + scrollable
   hero), `SoftwareAboutPage`, `SoftwareProjectsPage`, `SoftwareExperiencePage`, `SoftwareContactPage`.
-- `src/components/*` — `PhotographyNav.tsx`, `SoftwareNav.tsx`, `SoftwareThreeScene.tsx`, `Icons.tsx`.
+- `src/components/*` — `PhotographyNav.tsx`, `PhotoGrid.tsx`, `SoftwareNav.tsx`, `SoftwareThreeScene.tsx`, `Icons.tsx`.
 - All résumé links across `SoftwareNav`, `SiteSelectorPage`, `SoftwareHomePage`, and
   `SoftwareAboutPage` point to `/documents/Nathan_Hu_Resume.pdf`.
 

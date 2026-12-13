@@ -1,29 +1,20 @@
 import React from 'react';
-import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
+import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowBackIcon } from '../../components/Icons';
+import PhotoGrid from '../../components/PhotoGrid';
 import { getCommissionedBySlug } from '../../data/photography';
-import { getOptimizedPhotoSrc } from '../../utils/photoOptimization';
 import '../../styles/photography.css';
 
 const PhotographyCommissionedDetailPage: React.FC = () => {
-  const { collectionSlug } = useParams();
-  const location = useLocation();
+  const { projectSlug } = useParams();
+  const normalizedSlug = (projectSlug || '').toLowerCase();
+  const project = getCommissionedBySlug(normalizedSlug);
 
-  const buildImageViewPath = (src: string, title: string): string => {
-    const query = new URLSearchParams({
-      src,
-      title,
-      returnTo: location.pathname,
-    });
-    return `/photo/image?${query.toString()}`;
-  };
-
-  const normalizedSlug = (collectionSlug || '').toLowerCase();
-  const collection = getCommissionedBySlug(normalizedSlug);
-
-  if (!collection) {
+  if (!project) {
     return <Navigate to="/photo/work/commissioned" replace />;
   }
+
+  const meta = [project.tag, project.client].filter(Boolean).join(' · ');
 
   return (
     <div className="photo-site">
@@ -34,25 +25,11 @@ const PhotographyCommissionedDetailPage: React.FC = () => {
             back
           </Link>
         </div>
-        <div className="photo-work-categories">
-          <span>{collection.label}</span>
+        <div className="photo-work-categories photo-work-heading">
+          <span>{project.label}</span>
+          {meta && <span className="photo-work-subtitle">{meta}</span>}
         </div>
-        <div className="photo-grid-three">
-          {collection.photos.map((photo) => (
-            <Link
-              className="photo-grid-item-link"
-              key={photo.src}
-              to={buildImageViewPath(photo.src, photo.title)}
-            >
-              <img
-                className="photo-thumb-grid-only"
-                src={getOptimizedPhotoSrc(photo.src)}
-                alt={photo.title}
-                loading="lazy"
-              />
-            </Link>
-          ))}
-        </div>
+        <PhotoGrid photos={project.photos} />
       </section>
     </div>
   );

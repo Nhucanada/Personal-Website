@@ -256,6 +256,26 @@
   font-size: 0.72rem;
 }
 
+.photo-project-meta {
+  margin-top: 0.2rem;
+  text-align: center;
+  letter-spacing: 0.06em;
+  font-size: 0.7rem;
+  color: var(--film-taupe);
+}
+
+.photo-work-heading {
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.photo-work-subtitle {
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  color: var(--film-taupe);
+}
+
 .photo-work-categories a:not(:last-child)::after {
   content: "|";
   position: absolute;

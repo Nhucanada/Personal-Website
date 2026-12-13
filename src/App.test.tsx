@@ -59,36 +59,100 @@ describe('AppRoutes', () => {
 
   it('renders photography portfolio categories at /photo/work', () => {
     renderAtRoute('/photo/work');
-    expect(screen.getByRole('link', { name: 'Collections' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'People' })).toHaveAttribute(
       'href',
-      '/photo/work/collections',
+      '/photo/work/people',
+    );
+    expect(screen.getByRole('link', { name: 'Motorsport' })).toHaveAttribute(
+      'href',
+      '/photo/work/motorsport',
+    );
+    expect(screen.getByRole('link', { name: 'Documentary' })).toHaveAttribute(
+      'href',
+      '/photo/work/documentary',
+    );
+    expect(screen.getByRole('link', { name: 'Landscape' })).toHaveAttribute(
+      'href',
+      '/photo/work/landscape',
     );
     expect(screen.getByRole('link', { name: 'Commissioned' })).toHaveAttribute(
       'href',
       '/photo/work/commissioned',
     );
-    expect(screen.getByRole('link', { name: 'People' })).toHaveAttribute(
-      'href',
-      '/photo/work/people',
+    expect(screen.queryByRole('link', { name: 'Collections' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Polaroids' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Series' })).not.toBeInTheDocument();
+  });
+
+  it('renders standalone Work category galleries (motorsport, documentary, landscape)', () => {
+    const { unmount } = renderAtRoute('/photo/work/motorsport');
+    expect(screen.getByText('Motorsport')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: '_JJM0711-1' })).toHaveAttribute(
+      'src',
+      '/photos/optimized/Work/Motorsport/_JJM0711-1.jpg',
+    );
+    unmount();
+
+    const { unmount: unmountDoc } = renderAtRoute('/photo/work/documentary');
+    expect(screen.getByText('Documentary')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'DSCN2204' })).toHaveAttribute(
+      'src',
+      '/photos/optimized/Work/Documentary/DSCN2204.jpg',
+    );
+    unmountDoc();
+
+    renderAtRoute('/photo/work/landscape');
+    expect(screen.getByText('Landscape')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: '000278400009-1' })).toHaveAttribute(
+      'src',
+      '/photos/optimized/Work/Landscape/000278400009-1.jpg',
     );
   });
 
-  it('redirects legacy /photo/work/portraits/:subcategory to /photo/work/people/:subcategory', () => {
-    renderAtRoute('/photo/work/portraits/studio');
+  it('renders commissioned project cards and detail gallery', () => {
+    const { unmount } = renderAtRoute('/photo/work/commissioned');
+    expect(screen.getByRole('link', { name: /SAMPLE TEST/i })).toHaveAttribute(
+      'href',
+      '/photo/work/commissioned/sample-test',
+    );
+    unmount();
+
+    renderAtRoute('/photo/work/commissioned/sample-test');
+    expect(screen.getByText('SAMPLE TEST')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'IMG_5968' })).toHaveAttribute(
+      'src',
+      '/photos/optimized/Work/Commissioned/SAMPLE_TEST/IMG_5968.jpg',
+    );
+  });
+
+  it('redirects legacy photography routes and /photography/* prefix to /photo/*', () => {
+    const { unmount } = renderAtRoute('/photo/work/portraits/studio');
     expect(screen.getByText('Studio')).toBeInTheDocument();
+    unmount();
+
+    const { unmount: unmountStreet } = renderAtRoute('/photo/work/series/street');
+    expect(screen.getByText('Documentary')).toBeInTheDocument();
+    unmountStreet();
+
+    const { unmount: unmountCollections } = renderAtRoute('/photo/work/collections');
+    expect(screen.getByRole('link', { name: 'People' })).toBeInTheDocument();
+    unmountCollections();
+
+    renderAtRoute('/photography/work/people/location');
+    expect(screen.getByText('Location')).toBeInTheDocument();
   });
 
   it('returns to returnTo route when Escape is pressed on the full-screen photo viewer', () => {
     renderAtRoute(
-      '/photo/image?src=%2Fphotos%2FPortfolio%2FAA023.jpg&title=AA023&returnTo=%2Fphoto%2Fwork',
+      '/photo/image?src=%2Fphotos%2FWork%2FDocumentary%2FAA023.jpg&title=AA023&returnTo=%2Fphoto%2Fwork',
     );
     expect(screen.getByRole('img', { name: 'AA023' })).toHaveAttribute(
       'src',
-      '/photos/optimized/viewer/Portfolio/AA023.jpg',
+      '/photos/optimized/viewer/Work/Documentary/AA023.jpg',
     );
 
     fireEvent.keyDown(window, { key: 'Escape' });
-    expect(screen.getByRole('link', { name: 'Collections' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'People' })).toBeInTheDocument();
   });
 
   describe('production feature flags', () => {

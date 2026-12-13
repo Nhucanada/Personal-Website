@@ -1,24 +1,18 @@
 import React from 'react';
-import { Link, useLocation, useParams } from 'react-router-dom';
+import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowBackIcon } from '../../components/Icons';
+import PhotoGrid from '../../components/PhotoGrid';
 import { getWorkCategoryBySlug } from '../../data/photography';
-import { getOptimizedPhotoSrc } from '../../utils/photoOptimization';
 import '../../styles/photography.css';
 
 const PhotographyWorkCategoryPage: React.FC = () => {
   const { category } = useParams();
-  const location = useLocation();
-  const buildImageViewPath = (src: string, title: string): string => {
-    const query = new URLSearchParams({
-      src,
-      title,
-      returnTo: location.pathname,
-    });
-    return `/photo/image?${query.toString()}`;
-  };
   const normalizedCategory = (category || '').toLowerCase();
   const matchedCategory = getWorkCategoryBySlug(normalizedCategory);
-  const categoryPhotos = matchedCategory?.photos || [];
+
+  if (!matchedCategory || matchedCategory.photos.length === 0) {
+    return <Navigate to="/photo/work" replace />;
+  }
 
   return (
     <div className="photo-site">
@@ -29,24 +23,10 @@ const PhotographyWorkCategoryPage: React.FC = () => {
             back
           </Link>
         </div>
-        {matchedCategory && (
-          <div className="photo-grid-three">
-            {categoryPhotos.map((photo) => (
-              <Link
-                className="photo-grid-item-link"
-                key={photo.src}
-                to={buildImageViewPath(photo.src, photo.title)}
-              >
-                <img
-                  className="photo-thumb-grid-only"
-                  src={getOptimizedPhotoSrc(photo.src)}
-                  alt={photo.title}
-                  loading="lazy"
-                />
-              </Link>
-            ))}
-          </div>
-        )}
+        <div className="photo-work-categories">
+          <span>{matchedCategory.label}</span>
+        </div>
+        <PhotoGrid photos={matchedCategory.photos} />
       </section>
     </div>
   );

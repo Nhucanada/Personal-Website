@@ -53,7 +53,7 @@ Create React App toolchain, and Material UI dependencies were removed.
 │   └── optimize-photos.cjs     # sharp + sips build-time image optimizer
 └── src/
     ├── index.tsx, App.tsx, setupTests.ts, vite-env.d.ts
-    ├── components/             # PhotographyNav, SoftwareNav, SoftwareThreeScene, Icons
+    ├── components/             # PhotographyNav, PhotoGrid, SoftwareNav, SoftwareThreeScene, Icons
     ├── data/                   # photography.ts, software.ts
     ├── pages/                  # SiteSelectorPage, UnderConstructionPage, photography/*, software/*
     ├── styles/                 # base.css, photography.css, selector.css, software.css
