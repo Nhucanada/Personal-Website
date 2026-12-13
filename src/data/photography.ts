@@ -158,18 +158,6 @@ export const photoCommissioned: PhotoProject[] = [
       { title: 'FUJI3647', src: '/photos/Work/Commissioned/perform-mcgill-csus-september-merch-drop/FUJI3647.jpg' },
     ],
   },
-  {
-    slug: 'sample-test',
-    label: 'SAMPLE TEST',
-    coverSrc: '/photos/Work/Commissioned/SAMPLE_TEST/IMG_5968.jpg',
-    tag: 'Events',
-    photos: [
-      { title: 'IMG_5968', src: '/photos/Work/Commissioned/SAMPLE_TEST/IMG_5968.jpg' },
-      { title: 'IMG_5969', src: '/photos/Work/Commissioned/SAMPLE_TEST/IMG_5969.jpg' },
-      { title: 'IMG_5970', src: '/photos/Work/Commissioned/SAMPLE_TEST/IMG_5970.jpg' },
-      { title: 'IMG_5971', src: '/photos/Work/Commissioned/SAMPLE_TEST/IMG_5971.jpg' },
-    ],
-  },
 ];
 
 export const getCommissionedBySlug = (slug: string): PhotoProject | undefined => {

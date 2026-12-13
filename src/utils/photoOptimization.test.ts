@@ -16,8 +16,12 @@ describe('photoOptimization', () => {
       expect(getOptimizedPhotoSrc('/photos/Work/Documentary/DSCN2204.JPG')).toBe(
         '/photos/optimized/Work/Documentary/DSCN2204.jpg',
       );
-      expect(getOptimizedPhotoSrc('/photos/Work/Commissioned/SAMPLE_TEST/cover.PNG')).toBe(
-        '/photos/optimized/Work/Commissioned/SAMPLE_TEST/cover.jpg',
+      expect(
+        getOptimizedPhotoSrc(
+          '/photos/Work/Commissioned/perform-mcgill-csus-september-merch-drop/cover.PNG',
+        ),
+      ).toBe(
+        '/photos/optimized/Work/Commissioned/perform-mcgill-csus-september-merch-drop/cover.jpg',
       );
     });
 

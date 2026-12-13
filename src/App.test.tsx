@@ -120,27 +120,14 @@ describe('AppRoutes', () => {
       'src',
       '/photos/optimized/Work/Commissioned/perform-mcgill-csus-september-merch-drop/FUJI3565.jpg',
     );
-    expect(screen.getByRole('link', { name: /SAMPLE TEST/i })).toHaveAttribute(
-      'href',
-      '/photo/work/commissioned/sample-test',
-    );
+    expect(screen.queryByRole('link', { name: /SAMPLE TEST/i })).not.toBeInTheDocument();
     unmount();
 
-    const { unmount: unmountCsus } = renderAtRoute(
-      '/photo/work/commissioned/perform-mcgill-csus-september-merch-drop',
-    );
+    renderAtRoute('/photo/work/commissioned/perform-mcgill-csus-september-merch-drop');
     expect(screen.getByText('"Perform" McGill CSUS September Merch Drop')).toBeInTheDocument();
     expect(screen.getByRole('img', { name: 'FUJI3565' })).toHaveAttribute(
       'src',
       '/photos/optimized/Work/Commissioned/perform-mcgill-csus-september-merch-drop/FUJI3565.jpg',
-    );
-    unmountCsus();
-
-    renderAtRoute('/photo/work/commissioned/sample-test');
-    expect(screen.getByText('SAMPLE TEST')).toBeInTheDocument();
-    expect(screen.getByRole('img', { name: 'IMG_5968' })).toHaveAttribute(
-      'src',
-      '/photos/optimized/Work/Commissioned/SAMPLE_TEST/IMG_5968.jpg',
     );
   });
 
