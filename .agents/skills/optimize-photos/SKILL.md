@@ -52,6 +52,7 @@ needs to change. Context: `.agents/context/image-pipeline.md` and `.agents/conte
 
 ## Notes
 
+- Source photos under `public/photos/` (outside `optimized/`) are gitignored and kept locally for re-optimization; commit only changes under `public/photos/optimized/`.
 - Do not hand-edit anything in `public/photos/optimized/`; it is generated.
 - If large monitors look soft, raise `GRID_MAX_WIDTH` / `VIEWER_MAX_HEIGHT` in `scripts/optimize-photos.cjs` and rerun.
 - After the change, follow the `sync-context` skill if routing or the data model changed.

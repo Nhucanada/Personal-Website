@@ -56,9 +56,11 @@ Run from the repo root:
 - Zero UI library bloat: icons live in `src/components/Icons.tsx` as lightweight inline SVGs, and
   global reset rules live in `src/styles/base.css`.
 - Photography display images go through the optimizer (`scripts/optimize-photos.cjs`); grid pages
-  use `getOptimizedPhotoSrc` (max width 900px), the full-screen viewer, `SiteSelectorPage`, and
-  `PhotographyHomePage` use `getViewerPhotoSrc` (max height 1500px), while `UnderConstructionPage`
-  uses `/photos/selector-background.jpg`. See `.agents/context/image-pipeline.md`.
+  use `getOptimizedPhotoSrc` (max width 900px), while the full-screen viewer, `SiteSelectorPage`,
+  `PhotographyHomePage`, and `UnderConstructionPage` use `getViewerPhotoSrc` (max height 1500px).
+  Full-resolution source photos under `public/photos/` are gitignored (kept locally for
+  re-optimization); only `public/photos/optimized/` is tracked. See
+  `.agents/context/image-pipeline.md`.
 - Photo collections are static data in `src/data/photography.ts`. When photo files change,
   rerun `npm run photos:optimize` and resync that data file. Use the `optimize-photos` skill.
 - Netlify deployment config lives in `netlify.toml` (`publish = "dist"`) and `public/_redirects`
@@ -81,9 +83,13 @@ Load the page for the area you're touching:
 
 ## Git workflow
 
-- **Push all changes to the `staging` branch only.** Do not push directly to `main` — `main` is
-  promoted from `staging` separately. When committing work, push with `git push origin HEAD:staging`
-  (or work on `staging` and push to `staging`).
+- **Push all changes to the `staging` branch only, except `.env.production`.** Do not push code,
+  assets, or doc changes directly to `main` — `main` is promoted from `staging` separately. When
+  committing general work, push with `git push origin HEAD:staging` (or work on `staging` and push
+  to `staging`).
+- **Exception — `.env.production` only:** You are allowed to push commits that modify **only**
+  `.env.production` directly to `main` (e.g., to toggle production feature flags). Never include any
+  other file in a direct push to `main`.
 - Never force-push `staging` or `main` unless explicitly asked.
 
 ## Maintenance rule — keep this context alive
