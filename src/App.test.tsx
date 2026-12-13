@@ -129,7 +129,7 @@ describe('AppRoutes', () => {
       expect(screen.getByText('Under Construction')).toBeInTheDocument();
       expect(
         screen.getByRole('img', { name: 'Site under construction background' }),
-      ).toBeInTheDocument();
+      ).toHaveAttribute('src', '/photos/optimized/viewer/selector-background.jpg');
     });
   });
 });

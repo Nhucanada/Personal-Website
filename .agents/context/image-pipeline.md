@@ -42,10 +42,14 @@ Viewer-tier JPEG (max height 1500px, via `getViewerPhotoSrc`):
 - `PhotographyImageViewPage`.
 - `PhotographyHomePage` hero image (`getViewerPhotoSrc('/photos/selector-background.jpg')`).
 - `SiteSelectorPage` photography layer (`getViewerPhotoSrc('/photos/selector-background.jpg')`).
+- `UnderConstructionPage` selector background (`getViewerPhotoSrc('/photos/selector-background.jpg')`).
 
-Originals (full-res):
+## Git tracking
 
-- `UnderConstructionPage` selector background (`/photos/selector-background.jpg`).
+- Full-resolution source photos under `public/photos/` are gitignored (`public/photos/*` with
+  `!public/photos/optimized/` in `.gitignore`) and kept locally as inputs to
+  `npm run photos:optimize`.
+- Only `public/photos/optimized/` is tracked in git and deployed in CI.
 
 ## When photos change
 

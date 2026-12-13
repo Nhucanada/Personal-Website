@@ -74,7 +74,7 @@ Photography nested routes (under `/photo`):
   full-width). Movement is **inverted** (mouse left → more photography; mouse right → more software)
   and capped at `[MIN_X=33, MAX_X=67]`. Uses viewer-tier `selector-background.jpg` via
   `getViewerPhotoSrc` and lazy-loads `SoftwareThreeScene`.
-- `src/pages/UnderConstructionPage.tsx` — mirrors selector layout with full-res selector image.
+- `src/pages/UnderConstructionPage.tsx` — mirrors selector layout with viewer-tier `selector-background.jpg` via `getViewerPhotoSrc`.
 - `src/pages/photography/*` — `PhotographyHomePage`, `PhotographyPortfolioPage`,
   `PhotographyWorkCategoryPage`, `PhotographyCollectionsPage`, `PhotographyCollectionDetailPage`,
   `PhotographyCommissionedPage`, `PhotographyCommissionedDetailPage`, `PhotographyPeoplePage`,

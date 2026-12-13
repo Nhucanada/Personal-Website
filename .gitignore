@@ -39,3 +39,7 @@ ehthumbs.db
 # Temporary folders
 tmp/
 temp/
+
+# Full-resolution source photos (track only optimized derivatives)
+public/photos/*
+!public/photos/optimized/

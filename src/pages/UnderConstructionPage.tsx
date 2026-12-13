@@ -1,9 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { getViewerPhotoSrc } from '../utils/photoOptimization';
 import '../styles/photography.css';
 
 const UnderConstructionPage: React.FC = () => {
-  const siteSelectorBackground = '/photos/selector-background.jpg';
+  const siteSelectorBackground = getViewerPhotoSrc('/photos/selector-background.jpg');
 
   return (
     <div className="photo-site site-selector-page">
