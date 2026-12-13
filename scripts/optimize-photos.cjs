@@ -26,6 +26,10 @@ const getAllPhotoFiles = async (directoryPath) => {
   const files = [];
 
   for (const entry of entries) {
+    if (entry.name.startsWith('.')) {
+      continue;
+    }
+
     const absolutePath = path.join(directoryPath, entry.name);
 
     if (entry.isDirectory()) {

@@ -111,11 +111,30 @@ describe('AppRoutes', () => {
 
   it('renders commissioned project cards and detail gallery', () => {
     const { unmount } = renderAtRoute('/photo/work/commissioned');
+    expect(
+      screen.getByRole('link', { name: /"Perform" McGill CSUS September Merch Drop/i }),
+    ).toHaveAttribute('href', '/photo/work/commissioned/perform-mcgill-csus-september-merch-drop');
+    expect(
+      screen.getByRole('img', { name: /"Perform" McGill CSUS September Merch Drop cover/i }),
+    ).toHaveAttribute(
+      'src',
+      '/photos/optimized/Work/Commissioned/perform-mcgill-csus-september-merch-drop/FUJI3565.jpg',
+    );
     expect(screen.getByRole('link', { name: /SAMPLE TEST/i })).toHaveAttribute(
       'href',
       '/photo/work/commissioned/sample-test',
     );
     unmount();
+
+    const { unmount: unmountCsus } = renderAtRoute(
+      '/photo/work/commissioned/perform-mcgill-csus-september-merch-drop',
+    );
+    expect(screen.getByText('"Perform" McGill CSUS September Merch Drop')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'FUJI3565' })).toHaveAttribute(
+      'src',
+      '/photos/optimized/Work/Commissioned/perform-mcgill-csus-september-merch-drop/FUJI3565.jpg',
+    );
+    unmountCsus();
 
     renderAtRoute('/photo/work/commissioned/sample-test');
     expect(screen.getByText('SAMPLE TEST')).toBeInTheDocument();

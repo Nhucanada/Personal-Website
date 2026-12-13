@@ -23,7 +23,10 @@ export interface PhotoProject {
 export const portfolioPhotos: PhotoAsset[] = [
   { title: '006026640016', src: '/photos/Work/Documentary/006026640016.jpg' },
   { title: 'AA023', src: '/photos/Work/Documentary/AA023.jpg' },
-  { title: 'FUJI3565', src: '/photos/Work/People/Location/FUJI3565.jpg' },
+  {
+    title: 'FUJI3565',
+    src: '/photos/Work/Commissioned/perform-mcgill-csus-september-merch-drop/FUJI3565.jpg',
+  },
   { title: 'McGill-17', src: '/photos/Work/Documentary/McGill-17.jpg' },
   { title: 'R1-02085-012A', src: '/photos/Work/People/Location/R1-02085-012A.jpg' },
   { title: 'R1-02136-0009-Edit-11', src: '/photos/Work/People/Studio/R1-02136-0009-Edit-11.jpg' },
@@ -66,7 +69,6 @@ export const peopleSubcategories: WorkCategory[] = [
     slug: 'location',
     label: 'Location',
     photos: [
-      { title: 'FUJI3565', src: '/photos/Work/People/Location/FUJI3565.jpg' },
       { title: 'R1-02085-009A-Edit', src: '/photos/Work/People/Location/R1-02085-009A-Edit.jpg' },
       { title: 'R1-02085-012A', src: '/photos/Work/People/Location/R1-02085-012A.jpg' },
       { title: 'R1-02085-025A-Edit', src: '/photos/Work/People/Location/R1-02085-025A-Edit.jpg' },
@@ -121,6 +123,41 @@ export const getWorkCategoryBySlug = (slug: string): WorkCategory | undefined =>
 };
 
 export const photoCommissioned: PhotoProject[] = [
+  {
+    slug: 'perform-mcgill-csus-september-merch-drop',
+    label: '"Perform" McGill CSUS September Merch Drop',
+    coverSrc: '/photos/Work/Commissioned/perform-mcgill-csus-september-merch-drop/FUJI3565.jpg',
+    tag: 'Fashion',
+    client: 'McGill CSUS',
+    photos: [
+      { title: 'FUJI3248-2', src: '/photos/Work/Commissioned/perform-mcgill-csus-september-merch-drop/FUJI3248-2.jpg' },
+      { title: 'FUJI3280-2', src: '/photos/Work/Commissioned/perform-mcgill-csus-september-merch-drop/FUJI3280-2.jpg' },
+      { title: 'FUJI3281-2', src: '/photos/Work/Commissioned/perform-mcgill-csus-september-merch-drop/FUJI3281-2.jpg' },
+      { title: 'FUJI3286-2', src: '/photos/Work/Commissioned/perform-mcgill-csus-september-merch-drop/FUJI3286-2.jpg' },
+      { title: 'FUJI3291-2', src: '/photos/Work/Commissioned/perform-mcgill-csus-september-merch-drop/FUJI3291-2.jpg' },
+      { title: 'FUJI3300-2', src: '/photos/Work/Commissioned/perform-mcgill-csus-september-merch-drop/FUJI3300-2.jpg' },
+      { title: 'FUJI3304-2', src: '/photos/Work/Commissioned/perform-mcgill-csus-september-merch-drop/FUJI3304-2.jpg' },
+      { title: 'FUJI3308-2', src: '/photos/Work/Commissioned/perform-mcgill-csus-september-merch-drop/FUJI3308-2.jpg' },
+      { title: 'FUJI3313-2', src: '/photos/Work/Commissioned/perform-mcgill-csus-september-merch-drop/FUJI3313-2.jpg' },
+      { title: 'FUJI3315-2', src: '/photos/Work/Commissioned/perform-mcgill-csus-september-merch-drop/FUJI3315-2.jpg' },
+      { title: 'FUJI3337-2', src: '/photos/Work/Commissioned/perform-mcgill-csus-september-merch-drop/FUJI3337-2.jpg' },
+      { title: 'FUJI3354-2', src: '/photos/Work/Commissioned/perform-mcgill-csus-september-merch-drop/FUJI3354-2.jpg' },
+      { title: 'FUJI3366-2', src: '/photos/Work/Commissioned/perform-mcgill-csus-september-merch-drop/FUJI3366-2.jpg' },
+      { title: 'FUJI3377-2', src: '/photos/Work/Commissioned/perform-mcgill-csus-september-merch-drop/FUJI3377-2.jpg' },
+      { title: 'FUJI3382-2', src: '/photos/Work/Commissioned/perform-mcgill-csus-september-merch-drop/FUJI3382-2.jpg' },
+      { title: 'FUJI3387-2', src: '/photos/Work/Commissioned/perform-mcgill-csus-september-merch-drop/FUJI3387-2.jpg' },
+      { title: 'FUJI3390-2', src: '/photos/Work/Commissioned/perform-mcgill-csus-september-merch-drop/FUJI3390-2.jpg' },
+      { title: 'FUJI3532', src: '/photos/Work/Commissioned/perform-mcgill-csus-september-merch-drop/FUJI3532.jpg' },
+      { title: 'FUJI3538', src: '/photos/Work/Commissioned/perform-mcgill-csus-september-merch-drop/FUJI3538.jpg' },
+      { title: 'FUJI3565', src: '/photos/Work/Commissioned/perform-mcgill-csus-september-merch-drop/FUJI3565.jpg' },
+      { title: 'FUJI3570', src: '/photos/Work/Commissioned/perform-mcgill-csus-september-merch-drop/FUJI3570.jpg' },
+      { title: 'FUJI3594', src: '/photos/Work/Commissioned/perform-mcgill-csus-september-merch-drop/FUJI3594.jpg' },
+      { title: 'FUJI3603', src: '/photos/Work/Commissioned/perform-mcgill-csus-september-merch-drop/FUJI3603.jpg' },
+      { title: 'FUJI3632', src: '/photos/Work/Commissioned/perform-mcgill-csus-september-merch-drop/FUJI3632.jpg' },
+      { title: 'FUJI3644', src: '/photos/Work/Commissioned/perform-mcgill-csus-september-merch-drop/FUJI3644.jpg' },
+      { title: 'FUJI3647', src: '/photos/Work/Commissioned/perform-mcgill-csus-september-merch-drop/FUJI3647.jpg' },
+    ],
+  },
   {
     slug: 'sample-test',
     label: 'SAMPLE TEST',
