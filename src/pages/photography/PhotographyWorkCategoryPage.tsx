@@ -10,7 +10,10 @@ const PhotographyWorkCategoryPage: React.FC = () => {
   const normalizedCategory = (category || '').toLowerCase();
   const matchedCategory = getWorkCategoryBySlug(normalizedCategory);
 
-  if (!matchedCategory || matchedCategory.photos.length === 0) {
+  if (
+    !matchedCategory ||
+    (matchedCategory.photos.length === 0 && !matchedCategory.projects?.length)
+  ) {
     return <Navigate to="/photo/work" replace />;
   }
 
@@ -26,7 +29,11 @@ const PhotographyWorkCategoryPage: React.FC = () => {
         <div className="photo-work-categories">
           <span>{matchedCategory.label}</span>
         </div>
-        <PhotoGrid photos={matchedCategory.photos} />
+        <PhotoGrid
+          photos={matchedCategory.photos}
+          projects={matchedCategory.projects}
+          projectBasePath={`/photo/work/${matchedCategory.slug}`}
+        />
       </section>
     </div>
   );

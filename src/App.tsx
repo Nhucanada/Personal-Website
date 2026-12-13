@@ -15,8 +15,9 @@ import PhotographyPortfolioPage from './pages/photography/PhotographyPortfolioPa
 import PhotographyWorkCategoryPage from './pages/photography/PhotographyWorkCategoryPage';
 import PhotographyContactPage from './pages/photography/PhotographyContactPage';
 import PhotographyCommissionedPage from './pages/photography/PhotographyCommissionedPage';
-import PhotographyCommissionedDetailPage from './pages/photography/PhotographyCommissionedDetailPage';
+import PhotographyProjectDetailPage from './pages/photography/PhotographyProjectDetailPage';
 import PhotographyPeoplePage from './pages/photography/PhotographyPeoplePage';
+import { getCommissionedBySlug, getDocumentaryProjectBySlug } from './data/photography';
 import PhotographyPeopleSubcategoryPage from './pages/photography/PhotographyPeopleSubcategoryPage';
 import PhotographyImageViewPage from './pages/photography/PhotographyImageViewPage';
 import SoftwareHomePage from './pages/software/SoftwareHomePage';
@@ -67,7 +68,24 @@ export function AppRoutes() {
         <Route path="work/people" element={<PhotographyPeoplePage />} />
         <Route path="work/people/:subcategory" element={<PhotographyPeopleSubcategoryPage />} />
         <Route path="work/commissioned" element={<PhotographyCommissionedPage />} />
-        <Route path="work/commissioned/:projectSlug" element={<PhotographyCommissionedDetailPage />} />
+        <Route
+          path="work/commissioned/:projectSlug"
+          element={
+            <PhotographyProjectDetailPage
+              backTo="/photo/work/commissioned"
+              getProjectBySlug={getCommissionedBySlug}
+            />
+          }
+        />
+        <Route
+          path="work/documentary/:projectSlug"
+          element={
+            <PhotographyProjectDetailPage
+              backTo="/photo/work/documentary"
+              getProjectBySlug={getDocumentaryProjectBySlug}
+            />
+          }
+        />
         <Route path="work/:category" element={<PhotographyWorkCategoryPage />} />
 
         {/* Legacy photography redirects */}

@@ -7,6 +7,7 @@ export interface WorkCategory {
   slug: string;
   label: string;
   photos: PhotoAsset[];
+  projects?: PhotoProject[];
 }
 
 export type CommissionedTag = 'Fashion' | 'Events' | 'Headshots';
@@ -86,6 +87,40 @@ export const getPeopleSubcategoryBySlug = (slug: string): WorkCategory | undefin
   return peopleSubcategories.find((sub) => sub.slug === slug);
 };
 
+export const documentaryProjects: PhotoProject[] = [
+  {
+    slug: 'vending-machines-in-japan',
+    label: 'Vending Machines in Japan',
+    coverSrc: '/photos/Work/Documentary/vending-machines-in-japan/FUJI8419.JPG',
+    photos: [
+      { title: 'FUJI8360', src: '/photos/Work/Documentary/vending-machines-in-japan/FUJI8360.JPG' },
+      { title: 'FUJI8361', src: '/photos/Work/Documentary/vending-machines-in-japan/FUJI8361.JPG' },
+      { title: 'FUJI8416', src: '/photos/Work/Documentary/vending-machines-in-japan/FUJI8416.JPG' },
+      { title: 'FUJI8419', src: '/photos/Work/Documentary/vending-machines-in-japan/FUJI8419.JPG' },
+      { title: 'FUJI8459', src: '/photos/Work/Documentary/vending-machines-in-japan/FUJI8459.JPG' },
+      { title: 'FUJI8473', src: '/photos/Work/Documentary/vending-machines-in-japan/FUJI8473.JPG' },
+      { title: 'FUJI8483', src: '/photos/Work/Documentary/vending-machines-in-japan/FUJI8483.JPG' },
+      { title: 'FUJI8487', src: '/photos/Work/Documentary/vending-machines-in-japan/FUJI8487.JPG' },
+      { title: 'FUJI8488', src: '/photos/Work/Documentary/vending-machines-in-japan/FUJI8488.JPG' },
+      { title: 'FUJI8490', src: '/photos/Work/Documentary/vending-machines-in-japan/FUJI8490.JPG' },
+      { title: 'FUJI8493', src: '/photos/Work/Documentary/vending-machines-in-japan/FUJI8493.JPG' },
+      { title: 'FUJI8495', src: '/photos/Work/Documentary/vending-machines-in-japan/FUJI8495.JPG' },
+      { title: 'FUJI8496', src: '/photos/Work/Documentary/vending-machines-in-japan/FUJI8496.JPG' },
+      { title: 'FUJI8508', src: '/photos/Work/Documentary/vending-machines-in-japan/FUJI8508.JPG' },
+      { title: 'FUJI8512', src: '/photos/Work/Documentary/vending-machines-in-japan/FUJI8512.JPG' },
+      { title: 'FUJI8522', src: '/photos/Work/Documentary/vending-machines-in-japan/FUJI8522.JPG' },
+      { title: 'FUJI8545', src: '/photos/Work/Documentary/vending-machines-in-japan/FUJI8545.JPG' },
+      { title: 'FUJI8546', src: '/photos/Work/Documentary/vending-machines-in-japan/FUJI8546.JPG' },
+      { title: 'FUJI8622 copy', src: '/photos/Work/Documentary/vending-machines-in-japan/FUJI8622 copy.JPG' },
+      { title: 'FUJI8710', src: '/photos/Work/Documentary/vending-machines-in-japan/FUJI8710.JPG' },
+    ],
+  },
+];
+
+export const getDocumentaryProjectBySlug = (slug: string): PhotoProject | undefined => {
+  return documentaryProjects.find((project) => project.slug === slug);
+};
+
 export const workCategories: WorkCategory[] = [
   {
     slug: 'people',
@@ -108,6 +143,7 @@ export const workCategories: WorkCategory[] = [
       { title: 'DSCN2204', src: '/photos/Work/Documentary/DSCN2204.JPG' },
       { title: 'McGill-17', src: '/photos/Work/Documentary/McGill-17.jpg' },
     ],
+    projects: documentaryProjects,
   },
   {
     slug: 'landscape',

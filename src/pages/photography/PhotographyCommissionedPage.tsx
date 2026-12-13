@@ -1,8 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowBackIcon } from '../../components/Icons';
+import PhotoGrid from '../../components/PhotoGrid';
 import { photoCommissioned } from '../../data/photography';
-import { getOptimizedPhotoSrc } from '../../utils/photoOptimization';
 import '../../styles/photography.css';
 
 const PhotographyCommissionedPage: React.FC = () => {
@@ -15,25 +15,11 @@ const PhotographyCommissionedPage: React.FC = () => {
             back
           </Link>
         </div>
-        <div className="photo-grid-three">
-          {photoCommissioned.map((project) => {
-            const meta = [project.tag, project.client].filter(Boolean).join(' · ');
-            return (
-              <article className="photo-project-card" key={project.slug}>
-                <Link className="photo-project-link" to={`/photo/work/commissioned/${project.slug}`}>
-                  <img
-                    className="photo-project-cover"
-                    src={getOptimizedPhotoSrc(project.coverSrc)}
-                    alt={`${project.label} cover`}
-                    loading="lazy"
-                  />
-                  <div className="photo-project-label">{project.label}</div>
-                  {meta && <div className="photo-project-meta">{meta}</div>}
-                </Link>
-              </article>
-            );
-          })}
-        </div>
+        <PhotoGrid
+          photos={[]}
+          projects={photoCommissioned}
+          projectBasePath="/photo/work/commissioned"
+        />
       </section>
     </div>
   );

@@ -13,7 +13,7 @@ needs to change. Context: `.agents/context/image-pipeline.md` and `.agents/conte
 1. **Place the source files** under `public/photos/Work/<Folder>/` (or `public/photos/` for root assets). Folders map to galleries:
    - `Work/People/Studio/`, `Work/People/Location/` → `peopleSubcategories` entries (and curated references in `peoplePhotos` for `/photo/work/people`).
    - `Work/Motorsport/` → `workCategories` `motorsport` entry (`/photo/work/motorsport`).
-   - `Work/Documentary/` → `workCategories` `documentary` entry (`/photo/work/documentary`).
+   - `Work/Documentary/` → `workCategories` `documentary` entry (`/photo/work/documentary`) and optional `documentaryProjects` subfolders (`/photo/work/documentary/<projectSlug>`).
    - `Work/Landscape/` → `workCategories` `landscape` entry (`/photo/work/landscape`).
    - `Work/Commissioned/<Project Slug>/` → a `photoCommissioned` entry (`cover.jpg` or first image is cover, optional `tag?: 'Fashion' | 'Events' | 'Headshots'` and `client?: string`).
    - Curated portfolio highlights (`portfolioPhotos` on `/photo/work`) and root `peoplePhotos` reference canonical paths inside the subfolders above (avoid duplicating JPEGs on disk).

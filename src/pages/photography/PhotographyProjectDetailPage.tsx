@@ -2,16 +2,24 @@ import React from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowBackIcon } from '../../components/Icons';
 import PhotoGrid from '../../components/PhotoGrid';
-import { getCommissionedBySlug } from '../../data/photography';
+import { PhotoProject } from '../../data/photography';
 import '../../styles/photography.css';
 
-const PhotographyCommissionedDetailPage: React.FC = () => {
+interface PhotographyProjectDetailPageProps {
+  backTo: string;
+  getProjectBySlug: (slug: string) => PhotoProject | undefined;
+}
+
+const PhotographyProjectDetailPage: React.FC<PhotographyProjectDetailPageProps> = ({
+  backTo,
+  getProjectBySlug,
+}) => {
   const { projectSlug } = useParams();
   const normalizedSlug = (projectSlug || '').toLowerCase();
-  const project = getCommissionedBySlug(normalizedSlug);
+  const project = getProjectBySlug(normalizedSlug);
 
   if (!project) {
-    return <Navigate to="/photo/work/commissioned" replace />;
+    return <Navigate to={backTo} replace />;
   }
 
   const meta = [project.tag, project.client].filter(Boolean).join(' · ');
@@ -20,7 +28,7 @@ const PhotographyCommissionedDetailPage: React.FC = () => {
     <div className="photo-site">
       <section className="photo-body">
         <div className="photo-work-back-row">
-          <Link to="/photo/work/commissioned" className="photo-back-link">
+          <Link to={backTo} className="photo-back-link">
             <ArrowBackIcon fontSize="small" />
             back
           </Link>
@@ -35,4 +43,4 @@ const PhotographyCommissionedDetailPage: React.FC = () => {
   );
 };
 
-export default PhotographyCommissionedDetailPage;
+export default PhotographyProjectDetailPage;
