@@ -82,6 +82,34 @@ describe('AppRoutes', () => {
     expect(screen.queryByRole('link', { name: 'Collections' })).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Polaroids' })).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Series' })).not.toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'darkroom-b005-0009' })).toHaveAttribute(
+      'src',
+      '/photos/optimized/Work/People/Location/darkroom-b005-0009.jpg',
+    );
+  });
+
+  it('renders people and people/location galleries with new location portraits', () => {
+    const { unmount } = renderAtRoute('/photo/work/people');
+    expect(screen.getByRole('img', { name: 'boston-mini-cooper' })).toHaveAttribute(
+      'src',
+      '/photos/optimized/Work/People/Location/boston-mini-cooper.jpg',
+    );
+    expect(screen.getByRole('img', { name: 'darkroom-b005-0009' })).toHaveAttribute(
+      'src',
+      '/photos/optimized/Work/People/Location/darkroom-b005-0009.jpg',
+    );
+    unmount();
+
+    renderAtRoute('/photo/work/people/location');
+    expect(screen.getByText('Location')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'boston-mini-cooper' })).toHaveAttribute(
+      'src',
+      '/photos/optimized/Work/People/Location/boston-mini-cooper.jpg',
+    );
+    expect(screen.getByRole('img', { name: 'darkroom-b005-0009' })).toHaveAttribute(
+      'src',
+      '/photos/optimized/Work/People/Location/darkroom-b005-0009.jpg',
+    );
   });
 
   it('renders standalone Work category galleries (motorsport, documentary, landscape)', () => {

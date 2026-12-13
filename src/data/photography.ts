@@ -31,6 +31,7 @@ export const portfolioPhotos: PhotoAsset[] = [
   { title: 'R1-02085-012A', src: '/photos/Work/People/Location/R1-02085-012A.jpg' },
   { title: 'R1-02136-0009-Edit-11', src: '/photos/Work/People/Studio/R1-02136-0009-Edit-11.jpg' },
   { title: 'R1-02139-0008-2', src: '/photos/Work/People/Studio/R1-02139-0008-2.jpg' },
+  { title: 'darkroom-b005-0009', src: '/photos/Work/People/Location/darkroom-b005-0009.jpg' },
   { title: 'selector-background', src: '/photos/selector-background.jpg' },
 ];
 
@@ -38,6 +39,8 @@ export const peoplePhotos: PhotoAsset[] = [
   { title: 'R1-02085-025A-Edit', src: '/photos/Work/People/Location/R1-02085-025A-Edit.jpg' },
   { title: 'R1-02135-0004-Edit-4-3', src: '/photos/Work/People/Studio/R1-02135-0004-Edit-4-3.jpg' },
   { title: 'R1-02136-0009-Edit-11', src: '/photos/Work/People/Studio/R1-02136-0009-Edit-11.jpg' },
+  { title: 'boston-mini-cooper', src: '/photos/Work/People/Location/boston-mini-cooper.jpg' },
+  { title: 'darkroom-b005-0009', src: '/photos/Work/People/Location/darkroom-b005-0009.jpg' },
 ];
 
 export const peopleSubcategories: WorkCategory[] = [
@@ -73,6 +76,8 @@ export const peopleSubcategories: WorkCategory[] = [
       { title: 'R1-02085-012A', src: '/photos/Work/People/Location/R1-02085-012A.jpg' },
       { title: 'R1-02085-025A-Edit', src: '/photos/Work/People/Location/R1-02085-025A-Edit.jpg' },
       { title: 'R1-02085-036A', src: '/photos/Work/People/Location/R1-02085-036A.jpg' },
+      { title: 'boston-mini-cooper', src: '/photos/Work/People/Location/boston-mini-cooper.jpg' },
+      { title: 'darkroom-b005-0009', src: '/photos/Work/People/Location/darkroom-b005-0009.jpg' },
     ],
   },
 ];
